@@ -1,0 +1,97 @@
+<div class="max-w-4xl mx-auto mt-10 px-4">
+
+  <h2 class="text-xl mb-6">Receitas</h2>
+
+  <div class="flex gap-2 mb-8">
+
+    <div class="flex flex-col gap-1 flex-1">
+      <span class="text-xs text-gray-400">Nome</span>
+      <input
+        type="text"
+        class="border px-3 py-2 w-full"
+        placeholder="Ex.: Strogonoff"
+        [(ngModel)]="form.nome"
+      />
+    </div>
+
+    <div class="flex flex-col gap-1 flex-1">
+      <span class="text-xs text-gray-400">Tempo (min)</span>
+      <input
+        type="number"
+        class="border px-3 py-2 w-full"
+        [(ngModel)]="form.tempoPreparo"
+      />
+    </div>
+
+    <div class="flex flex-col gap-1 flex-1">
+      <span class="text-xs text-gray-400">Custo (R$)</span>
+      <input
+        type="number"
+        class="border px-3 py-2 w-full"
+        [(ngModel)]="form.custoAproximado"
+      />
+    </div>
+
+    <button class="border px-4 py-2 whitespace-nowrap self-end" (click)="salvar()">
+      {{ editando ? 'Atualizar' : 'Salvar' }}
+    </button>
+    <button *ngIf="editando" class="border px-4 py-2 self-end" (click)="cancelar()">
+      Cancelar
+    </button>
+  </div>
+
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b text-left text-gray-500">
+        <th class="pb-2 font-normal">#</th>
+        <th class="pb-2 font-normal">Nome</th>
+        <th class="pb-2 font-normal">Tempo</th>
+        <th class="pb-2 font-normal">Custo</th>
+        <th class="pb-2 font-normal">Ingredientes</th>
+        <th class="pb-2 font-normal text-right">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let receita of receitas" class="border-b">
+        <td class="py-3 text-gray-400 w-10">{{ receita.id }}</td>
+        <td class="py-3">{{ receita.nome }}</td>
+        <td class="py-3 text-gray-500">{{ receita.tempoPreparo }} min</td>
+        <td class="py-3 text-gray-500">R$ {{ receita.custoAproximado | number:'1.2-2' }}</td>
+        <td class="py-3">
+          <span *ngFor="let ing of receita.ingredientes" class="mr-2 text-gray-500">
+            {{ ing.nome }}
+          </span>
+        </td>
+        <td class="py-3 text-right space-x-4">
+          <button (click)="editar(receita)">Editar</button>
+          <button (click)="abrirModalIngrediente(receita)">+ Ingrediente</button>
+          <button (click)="deletar(receita.id!)">Excluir</button>
+        </td>
+      </tr>
+      <tr *ngIf="receitas.length === 0">
+        <td colspan="6" class="py-6 text-center text-gray-400">Nenhuma receita cadastrada.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Modal -->
+  <div
+    *ngIf="modalAberto"
+    class="fixed inset-0 bg-black/20 flex items-center justify-center"
+    (click)="fecharModal()">
+    <div class="bg-white p-6 w-80" (click)="$event.stopPropagation()">
+      <p class="mb-4 text-sm">Adicionar ingrediente em "{{ receitaSelecionada?.nome }}"</p>
+      <select
+        class="border px-3 py-2 w-full mb-4"
+        [(ngModel)]="ingredienteSelecionadoId">
+        <option [ngValue]="null">Selecione...</option>
+        <option *ngFor="let ing of todosIngredientes" [ngValue]="ing.id">{{ ing.nome }}</option>
+      </select>
+      <div class="flex justify-end gap-2">
+        <button class="border px-4 py-2 text-sm" (click)="fecharModal()">Cancelar</button>
+        <button class="border px-4 py-2 text-sm" (click)="confirmarAddIngrediente()">Adicionar</button>
+      </div>
+    </div>
+  </div>
+
+</div>

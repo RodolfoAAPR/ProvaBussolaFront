@@ -1,0 +1,43 @@
+<div class="max-w-2xl mx-auto mt-10 px-4">
+
+  <h2 class="text-xl mb-6">Ingredientes</h2>
+
+  <div class="flex gap-2 mb-8">
+    <input
+      type="text"
+      class="border px-3 py-2 w-full"
+      placeholder="Nome do ingrediente"
+      [(ngModel)]="form.nome"
+    />
+    <button class="border px-4 py-2 whitespace-nowrap" (click)="salvar()">
+      {{ editando ? 'Atualizar' : 'Salvar' }}
+    </button>
+    <button *ngIf="editando" class="border px-4 py-2" (click)="cancelar()">
+      Cancelar
+    </button>
+  </div>
+
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b text-left text-gray-500">
+        <th class="pb-2 font-normal">#</th>
+        <th class="pb-2 font-normal">Nome</th>
+        <th class="pb-2 font-normal text-right">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of ingredientes" class="border-b">
+        <td class="py-3 text-gray-400 w-10">{{ item.id }}</td>
+        <td class="py-3">{{ item.nome }}</td>
+        <td class="py-3 text-right space-x-4">
+          <button (click)="editar(item)">Editar</button>
+          <button (click)="deletar(item.id!)">Excluir</button>
+        </td>
+      </tr>
+      <tr *ngIf="ingredientes.length === 0">
+        <td colspan="3" class="py-6 text-center text-gray-400">Nenhum ingrediente cadastrado.</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
